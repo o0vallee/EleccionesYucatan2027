@@ -1,7 +1,7 @@
 {
   "name": "Yucatán 2027 · alcaldías",
   "short_name": "Yucatán 2027",
-  "description": "Promedio ponderado de encuestas de alcaldías y aprobación de alcaldes de Yucatán, por separado. Por @o0vallee.",
+  "description": "Promedio ponderado de encuestas de alcaldías y aprobación de alcaldes de Yucatán. Por @o0vallee.",
   "lang": "es-MX",
   "start_url": "./index.html",
   "scope": "./",
