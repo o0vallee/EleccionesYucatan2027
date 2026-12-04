@@ -1,0 +1,15 @@
+{
+ "_nota": "Base estatal del n para el tope de las topadas: promedio de n de las encuestas municipales de Yucatán no digitales y no limitadas del mes ANTERIOR. Se congela aquí (n_prom_fijos) solo cuando el usuario la valida. Mientras no esté validada, build.js la calcula del registro y la marca PROVISIONAL. Sin encuestas en el mes anterior: tope fijo de 400.",
+ "n_prom_fijos": {
+  "2026-10": {
+   "n": 800,
+   "k": 1,
+   "tope": 400,
+   "fuentes": [
+    "mid-questionmark-20261020"
+   ],
+   "validado": "2026-12-03",
+   "nota": "Congelada por el usuario (tope 400). Revisar al abrir diciembre."
+  }
+ }
+}

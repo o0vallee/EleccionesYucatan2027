@@ -1,0 +1,427 @@
+{
+ "_esquema": "Una entrada por casa × municipio × mes. metrica: aprobacion (directa, entra al rango) | escala (0-100, aparte) | satisfaccion (aparte). Sin promedio entre casas. posicion = la que publica la casa en SU ranking. sin_ficha = no publica n, fechas ni método (decisión 3 dic: se muestra y entra al rango, con etiqueta).",
+ "mediciones": [
+  {
+   "casa": "Demoscopia Digital",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 65.4,
+   "txt": "65.4",
+   "mes": "2026-11",
+   "i": "2026-11-27",
+   "f": "2026-11-30",
+   "n": 1000,
+   "metodo": "Llamadas telefónicas con marcación y captura digital multiagente",
+   "posicion": "1.º de 5 en Yucatán",
+   "sin_ficha": false,
+   "fuentes": [
+    "https://demoscopia.com/aprobacionEstado/yucatan/2026/6",
+    "Ficha del ranking de noviembre 2026 en Instagram @demoscopia_ (enviada por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "Cifra del sitio de Demoscopia (rotulada «Aprobación Nacional»). Ficha de su ranking nacional de noviembre, aceptada por el usuario para Yucatán (3 dic).",
+   "moe": 3.8
+  },
+  {
+   "casa": "Demoscopia Digital",
+   "cve": "31059",
+   "alcalde": "Erik Rihani González",
+   "metrica": "aprobacion",
+   "valor": 56.3,
+   "txt": "56.3",
+   "mes": "2026-11",
+   "i": "2026-11-27",
+   "f": "2026-11-30",
+   "n": 1000,
+   "metodo": "Llamadas telefónicas con marcación y captura digital multiagente",
+   "posicion": "2.º de 5 en Yucatán",
+   "sin_ficha": false,
+   "fuentes": [
+    "https://demoscopia.com/aprobacionEstado/yucatan/2026/6",
+    "Ficha del ranking de noviembre 2026 en Instagram @demoscopia_ (enviada por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "Cifra del sitio de Demoscopia (rotulada «Aprobación Nacional»). Ficha de su ranking nacional de noviembre, aceptada por el usuario para Yucatán (3 dic).",
+   "moe": 3.8
+  },
+  {
+   "casa": "Demoscopia Digital",
+   "cve": "31102",
+   "alcalde": "Homero Novelo Burgos",
+   "metrica": "aprobacion",
+   "valor": 54.2,
+   "txt": "54.2",
+   "mes": "2026-11",
+   "i": "2026-11-27",
+   "f": "2026-11-30",
+   "n": 1000,
+   "metodo": "Llamadas telefónicas con marcación y captura digital multiagente",
+   "posicion": "3.º de 5 en Yucatán",
+   "sin_ficha": false,
+   "fuentes": [
+    "https://demoscopia.com/aprobacionEstado/yucatan/2026/6",
+    "Ficha del ranking de noviembre 2026 en Instagram @demoscopia_ (enviada por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "Cifra del sitio de Demoscopia (rotulada «Aprobación Nacional»). Ficha de su ranking nacional de noviembre, aceptada por el usuario para Yucatán (3 dic).",
+   "moe": 3.8
+  },
+  {
+   "casa": "Demoscopia Digital",
+   "cve": "31041",
+   "alcalde": "Edwin José Bojórquez Ramírez",
+   "metrica": "aprobacion",
+   "valor": 52.4,
+   "txt": "52.4",
+   "mes": "2026-11",
+   "i": "2026-11-27",
+   "f": "2026-11-30",
+   "n": 1000,
+   "metodo": "Llamadas telefónicas con marcación y captura digital multiagente",
+   "posicion": "4.º de 5 en Yucatán",
+   "sin_ficha": false,
+   "fuentes": [
+    "https://demoscopia.com/aprobacionEstado/yucatan/2026/6",
+    "Ficha del ranking de noviembre 2026 en Instagram @demoscopia_ (enviada por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "Cifra del sitio de Demoscopia (rotulada «Aprobación Nacional»). Ficha de su ranking nacional de noviembre, aceptada por el usuario para Yucatán (3 dic).",
+   "moe": 3.8
+  },
+  {
+   "casa": "Demoscopia Digital",
+   "cve": "31096",
+   "alcalde": "Carlos Adrián Quiroz Osorio",
+   "metrica": "aprobacion",
+   "valor": 51.9,
+   "txt": "51.9",
+   "mes": "2026-11",
+   "i": "2026-11-27",
+   "f": "2026-11-30",
+   "n": 1000,
+   "metodo": "Llamadas telefónicas con marcación y captura digital multiagente",
+   "posicion": "5.º de 5 en Yucatán",
+   "sin_ficha": false,
+   "fuentes": [
+    "https://demoscopia.com/aprobacionEstado/yucatan/2026/6",
+    "Ficha del ranking de noviembre 2026 en Instagram @demoscopia_ (enviada por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "Cifra del sitio de Demoscopia (rotulada «Aprobación Nacional»). Ficha de su ranking nacional de noviembre, aceptada por el usuario para Yucatán (3 dic).",
+   "moe": 3.8
+  },
+  {
+   "casa": "SRC",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 59.6,
+   "txt": "59.6",
+   "mes": "2026-11",
+   "i": "2026-11-22",
+   "f": "2026-11-24",
+   "n": 1000,
+   "moe": 3.1,
+   "metodo": "IVR a celulares (RDD)",
+   "posicion": "1.º de 5 en Yucatán",
+   "fuentes": [
+    "https://www.src.org.mx/encuestas/ranking-de-alcaldes-yucatan"
+   ],
+   "verificado": "Lámina de SRC (fechas y n) y su sitio (método IVR, serie mensual)."
+  },
+  {
+   "casa": "SRC",
+   "cve": "31102",
+   "alcalde": "Homero Novelo Burgos",
+   "metrica": "aprobacion",
+   "valor": 56.3,
+   "txt": "56.3",
+   "mes": "2026-11",
+   "i": "2026-11-22",
+   "f": "2026-11-24",
+   "n": 1000,
+   "moe": 3.1,
+   "metodo": "IVR a celulares (RDD)",
+   "posicion": "2.º de 5 en Yucatán",
+   "fuentes": [
+    "https://www.src.org.mx/encuestas/ranking-de-alcaldes-yucatan"
+   ],
+   "verificado": "Lámina y sitio de SRC."
+  },
+  {
+   "casa": "SRC",
+   "cve": "31096",
+   "alcalde": "Carlos Adrián Quiroz Osorio",
+   "metrica": "aprobacion",
+   "valor": 55.2,
+   "txt": "55.2",
+   "mes": "2026-11",
+   "i": "2026-11-22",
+   "f": "2026-11-24",
+   "n": 1000,
+   "moe": 3.1,
+   "metodo": "IVR a celulares (RDD)",
+   "posicion": "3.º de 5 en Yucatán",
+   "fuentes": [
+    "https://www.src.org.mx/encuestas/ranking-de-alcaldes-yucatan"
+   ],
+   "verificado": "Lámina y sitio de SRC."
+  },
+  {
+   "casa": "SRC",
+   "cve": "31059",
+   "alcalde": "Erik Rihani González",
+   "metrica": "aprobacion",
+   "valor": 54.5,
+   "txt": "54.5",
+   "mes": "2026-11",
+   "i": "2026-11-22",
+   "f": "2026-11-24",
+   "n": 1000,
+   "moe": 3.1,
+   "metodo": "IVR a celulares (RDD)",
+   "posicion": "4.º de 5 en Yucatán",
+   "fuentes": [
+    "https://www.src.org.mx/encuestas/ranking-de-alcaldes-yucatan"
+   ],
+   "verificado": "Lámina y sitio de SRC."
+  },
+  {
+   "casa": "SRC",
+   "cve": "31041",
+   "alcalde": "Edwin José Bojórquez Ramírez",
+   "metrica": "aprobacion",
+   "valor": 45.2,
+   "txt": "45.2",
+   "mes": "2026-11",
+   "i": "2026-11-22",
+   "f": "2026-11-24",
+   "n": 1000,
+   "moe": 3.1,
+   "metodo": "IVR a celulares (RDD)",
+   "posicion": "5.º de 5 en Yucatán",
+   "fuentes": [
+    "https://www.src.org.mx/encuestas/ranking-de-alcaldes-yucatan"
+   ],
+   "verificado": "Lámina y sitio de SRC."
+  },
+  {
+   "casa": "LaEncuesta.mx",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 62.2,
+   "txt": "62.2",
+   "mes": "2026-11",
+   "i": "2026-11-17",
+   "f": "2026-11-19",
+   "n": 1000,
+   "moe": 3.5,
+   "metodo": "Telefónica CATI a celulares, probabilística",
+   "posicion": "4.º de 47 nacional",
+   "fuentes": [
+    "PDF «RanAlcMex_Nov2026» de LaEncuesta.mx (enviado por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "PDF original, página 3 y metodología (p. 22). Único municipio yucateco del ranking."
+  },
+  {
+   "casa": "Cripeso",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 61.98,
+   "txt": "61.98",
+   "mes": "2026-11",
+   "i": "2026-11-12",
+   "f": "2026-11-26",
+   "n": null,
+   "n_txt": "64,600 en total nacional",
+   "moe": 2.18,
+   "metodo": "Electrónica",
+   "posicion": "5.º de 75 nacional",
+   "fuentes": [
+    "Captura enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Captura de las 75 posiciones; único municipio yucateco."
+  },
+  {
+   "casa": "DatoMetría",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 68.7,
+   "txt": "68.7",
+   "mes": "2026-11",
+   "i": "2026-11-16",
+   "f": "2026-11-19",
+   "n": null,
+   "n_txt": "19,200 nacionales repartidas por población estatal; sin n por municipio",
+   "moe": 3.8,
+   "metodo": "IVR (telefónica automatizada)",
+   "posicion": "6.º del top 10 (de 130 alcaldes medidos)",
+   "fuentes": [
+    "Captura de Instagram @datometria enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Captura (láminas 2 a 4). Solo publica el top 10."
+  },
+  {
+   "casa": "MetriK",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 54.3,
+   "txt": "54.3",
+   "mes": "2026-11",
+   "i": "2026-11-02",
+   "f": "2026-11-12",
+   "n": 400,
+   "moe": 4.0,
+   "metodo": "No declarado (muestreo probabilístico estratificado)",
+   "posicion": "9.º del top 10",
+   "fuentes": [
+    "Lámina de MetriK (captura vía @termometroenlinea) enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Lámina validada por el usuario como original (3 dic). Modalidad no declarada en la lámina."
+  },
+  {
+   "casa": "Algoritmo",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 53,
+   "txt": "53",
+   "mes": "2026-11",
+   "i": "2026-11-19",
+   "f": "2026-11-21",
+   "n": null,
+   "n_txt": "entre 600 y 1,000 por municipio",
+   "moe": 2.5,
+   "metodo": "Encuestas digitales por redes sociales",
+   "posicion": "4.º de 31 capitales",
+   "fuentes": [
+    "Captura de Instagram @algoritmoenc enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Captura (láminas 2 y 6). Cifra entera."
+  },
+  {
+   "casa": "México Elige",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 63.7,
+   "txt": "63.7",
+   "mes": "2026-11",
+   "i": "2026-10-28",
+   "f": "2026-11-04",
+   "n": null,
+   "metodo": "Digital en plataformas de Meta (Facebook e Instagram), ponderación IPF",
+   "posicion": "3.º de 31 capitales",
+   "sin_ficha": false,
+   "fuentes": [
+    "Lámina y ficha técnica de México Elige (enviadas por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "Lámina «Ranking de aprobación de los presidentes municipales de capital», NOV'26, y su ficha técnica.",
+   "n_txt": "3,000 nacionales; sin n por capital",
+   "moe": 2.6
+  },
+  {
+   "casa": "MetaMetrics",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "escala",
+   "valor": 63.5,
+   "txt": "63.5",
+   "mes": "2026-11",
+   "i": "2026-11-17",
+   "f": "2026-11-22",
+   "n": null,
+   "n_txt": "1,500 encuestas digitales; no queda claro si en total o por capital",
+   "moe": "2.5 a 3.4",
+   "metodo": "Digital, app Odiseo",
+   "posicion": "2.º de 31 capitales",
+   "fuentes": [
+    "Captura de Instagram @metametricsorg enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Captura (láminas 2 a 5)."
+  },
+  {
+   "casa": "GobernArte",
+   "cve": "31059",
+   "alcalde": "Erik Rihani González",
+   "metrica": "aprobacion",
+   "valor": 53.7,
+   "txt": "53.7",
+   "mes": "2026-11",
+   "i": "2026-11-17",
+   "f": "2026-11-22",
+   "n": 450,
+   "n_txt": "unas 450 por municipio (promedio)",
+   "moe": "2.5 a 3.7",
+   "metodo": "Digital, app Odiseo",
+   "posicion": "1.º en Municipios Turísticos",
+   "estudio": "Municipios Turísticos",
+   "fuentes": [
+    "Captura enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Captura del ranking y su metodología."
+  },
+  {
+   "casa": "GobernArte",
+   "cve": "31102",
+   "alcalde": "Homero Novelo Burgos",
+   "metrica": "aprobacion",
+   "valor": 56.4,
+   "txt": "56.4",
+   "mes": "2026-11",
+   "i": "2026-11-17",
+   "f": "2026-11-22",
+   "n": 450,
+   "n_txt": "unas 450 por municipio (promedio)",
+   "moe": "2.5 a 3.7",
+   "metodo": "Digital, app Odiseo",
+   "posicion": "5.º de 10 en Pueblos Mágicos",
+   "estudio": "Pueblos Mágicos",
+   "fuentes": [
+    "Captura enviada por el usuario (3 dic 2026)"
+   ],
+   "verificado": "Captura del ranking y su metodología."
+  },
+  {
+   "casa": "GobernArte",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "aprobacion",
+   "valor": 62.9,
+   "txt": "62.9",
+   "mes": "2026-11",
+   "i": "2026-11-01",
+   "f": "2026-11-04",
+   "n": 550,
+   "n_txt": "promedio por capital",
+   "moe": "2.5 a 3.7",
+   "metodo": "Digital, app Odiseo; rechazo 52%",
+   "posicion": "4.º de 31 capitales",
+   "estudio": "Capitales",
+   "fuentes": [
+    "PDF «5-RANKING_CAPITALES_NOVIEMBRE_GOBERNARTE» (enviado por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "PDF original (ranking y metodología). Publicado el 5 nov 2026."
+  },
+  {
+   "casa": "CE Research",
+   "cve": "31050",
+   "alcalde": "Cecilia Patrón Laviada",
+   "metrica": "satisfaccion",
+   "valor": 71,
+   "txt": "71",
+   "mes": "2026-11",
+   "i": "2026-11-21",
+   "f": "2026-11-25",
+   "n": 400,
+   "moe": 4.5,
+   "metodo": "Telefónica robotizada",
+   "posicion": "2.º de 52 Grandes Urbes",
+   "estudio": "Grandes Urbes ed. 66",
+   "fuentes": [
+    "PDF «Desempeno-66RA-Grandes-Urbes» de CE Research (enviado por el usuario, 3 dic 2026)"
+   ],
+   "verificado": "PDF original. La casa lo rotula «Aprobación», pero es el promedio de satisfacción con seguridad, servicios y percepción de corrupción: métrica aparte."
+  }
+ ]
+}

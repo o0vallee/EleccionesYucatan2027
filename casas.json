@@ -1,0 +1,22 @@
+{
+  "_nota": "Estatus de cada casa en el mapa municipal. Hereda de '2 Reglas heredadas de Careo 27.md' §4 y de las decisiones del doc 5. tope_fijo = 400 cuando no hay base estatal del mes anterior.",
+  "tope_fijo": 400,
+  "casas": {
+    "Electoralia": {"estatus": "verificada", "digital": false, "advertencia": null, "nota": "Doc 5 dec. 4: n completo sin advertencia aunque en Mérida usó teléfono y redes."},
+    "Sondia": {"estatus": "topada", "digital": true, "advertencia": "fuerte", "nota_conflicto": "Casa nueva y digital: 343 de 425 entrevistas por WhatsApp, reclutadas con anuncios en Facebook e Instagram; 82 por teléfono. Entra con peso limitado. Indicio de conflicto de interés: una columna de El Economista (3 sep 2026) señala que la consultora detrás del seguimiento tiene como clienta a la alcaldesa (una sola fuente, de opinión). Se incluye con advertencia."},
+    "Rubrum": {"estatus": "verificada", "digital": false, "advertencia": null},
+    "Massive Caller": {"estatus": "verificada", "digital": false, "advertencia": "fuerte", "nota_conflicto": "Casa con advertencia fuerte por su exactitud en la elección de 2024. Su ficha declara tasa de rechazo de 95% y resultados sin ponderar. Su peso se diluye al combinarse con las demás fuentes del municipio. Se incluye con advertencia."},
+    "Question Mark": {"estatus": "verificada", "digital": false, "advertencia": null, "nota": "Encuesta de Mérida con campo 19-20 oct 2026: fuera de la ventana (noviembre en adelante). Solo cuenta para la base de octubre."},
+    "Demoscopia Digital": {"estatus": "verificada", "digital": false, "advertencia": "sancion", "nota": "Amonestación TEPJF SUP-JE-1434/2023. Su página de aprobación no publica n, fechas ni método."},
+    "SRC": {"estatus": "verificada", "digital": false, "advertencia": null},
+    "LaEncuesta.mx": {"estatus": "verificada", "digital": false, "advertencia": null},
+    "GobernArte": {"estatus": "verificada", "digital": true, "advertencia": "sancion", "nota": "Digital (app Odiseo). Amonestación TEPJF SUP-JE-1344/2023. Comparte app, fechas y plantilla con MetaMetrics; se tratan como casas distintas (decisión 1 dic)."},
+    "MetaMetrics": {"estatus": "topada", "digital": true, "advertencia": "fuerte", "nota": "Digital (app Odiseo). Publica escala 0-100, métrica aparte."},
+    "Cripeso": {"estatus": "topada", "digital": true, "advertencia": "fuerte"},
+    "Algoritmo": {"estatus": "topada", "digital": true, "advertencia": "fuerte", "nota": "Encuestas digitales por redes sociales; publica cifras enteras."},
+    "México Elige": {"estatus": "topada", "digital": true, "advertencia": "fuerte", "nota": "Sesgo documentado a favor del PAN. La captura no trae ficha técnica."},
+    "MetriK": {"estatus": "topada", "digital": false, "advertencia": "sin_trayectoria", "nota": "Peso 0.5 por falta de trayectoria verificable. Lámina de noviembre validada por el usuario como original (3 dic)."},
+    "DatoMetría": {"estatus": "auditoria_pendiente", "digital": false, "advertencia": null, "nota": "Casa nueva no digital (IVR): n completo mientras espera auditoría. Aprobación directa (decisión 3 dic)."},
+    "CE Research": {"estatus": "verificada", "digital": false, "advertencia": null, "nota": "En aprobación mide satisfacción con servicios y percepción de corrupción: métrica aparte."}
+  }
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151b">
+<title>Yucatán 2027 · alcaldías</title>
+<style>
+  /* v4: estilo de Careo 27; cifras calculadas por scripts/build.js desde data/*.json (nunca a mano). */
+  :root{--bg:#10151b;--panel:#161d25;--line:#2a3540;--ink:#eef1f4;--ink-dim:#93a1ad;
+    --morena:#a6192e;--pan:#1c3f94;--pri:#1e8f5f;--mc:#ff6b00;--pvem:#6fb92c;--somos:#e4007c;--paz:#6f2c91;--ind:#8a8f98;--other:#5b6b78;
+    --warn:#e0a72e;--blue:#4b8dff;--blue-soft:#8fc2ff;--blue-chip:#cfe2ff;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%;}
+  .num{font-family:"SFMono-Regular",Consolas,"Courier New",monospace;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .site-watermark{position:fixed;inset:0;z-index:2;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='130'%3E%3Ctext x='-20' y='75' font-family='-apple-system,sans-serif' font-weight='700' font-size='20' fill='white' fill-opacity='0.055' transform='rotate(-26 110 65)'%3E%40o0vallee%3C/text%3E%3C/svg%3E");background-repeat:repeat;}
+  .page{max-width:640px;margin:0 auto;position:relative;z-index:3;}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="site-watermark"></div>
+
+<style>
+  header{text-align:center;padding:34px 18px 14px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 12% 0%,rgba(75,141,255,.17),transparent 62%);}
+  .pill{display:inline-flex;align-items:center;border:1.5px solid #7d8ca3;background:linear-gradient(90deg,rgba(75,141,255,.10),rgba(150,160,175,.10));border-radius:999px;padding:4px 14px 4px 5px;font-weight:700;font-size:13px;margin:0 0 12px;color:#fff;}
+  .pill i{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#6f9be6,#9aa6b8);color:#10151b;font-style:normal;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;font-size:13px;font-weight:800;}
+  .pill b{color:#a9c1e3;font-weight:700;}
+  header .pill-main{font-size:30px;padding:9px 26px 9px 10px;margin:0 0 14px;border-width:2.5px;}
+  header .pill-main i{width:40px;height:40px;font-size:26px;margin-right:12px;}
+  .sub{margin:0;color:var(--ink-dim);font-size:13.5px;line-height:1.5;}
+  .eyebrow{font-family:"SFMono-Regular",Consolas,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-dim);margin:10px 0 0;}
+  .shell{display:inline-block;margin-top:12px;font-size:11.5px;color:var(--warn);border:1px dashed rgba(224,167,46,.5);border-radius:8px;padding:4px 10px;}
+  .views{display:flex;justify-content:center;gap:7px;padding:14px 18px 0;}
+  .chip{border:1px solid var(--line);background:rgba(22,29,37,.85);color:var(--ink);border-radius:999px;padding:8px 16px;font-size:13.5px;cursor:pointer;font-family:inherit;min-height:40px;}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#06101f;font-weight:700;}
+  .chip small{color:var(--ink-dim);margin-left:4px;font-size:11px;}
+  .chip[aria-pressed="true"] small{color:#0b2447;}
+</style>
+<div class="page">
+<header>
+  <h1 class="sr-only">Alcaldías de Yucatán 2027</h1>
+  <span class="pill pill-main"><i>#</i>Yucatán<b>2027</b></span>
+  <p class="sub">Una encuesta no dice mucho; todas, sí.<br>Promedio ponderado de las encuestas a presidencia municipal y aprobación de alcaldes, siempre por separado.</p>
+  <p class="eyebrow" id="eyebrow">Proceso electoral 2026–2027</p>
+  <span class="shell" id="corte"></span>
+</header>
+<div class="views" role="group" aria-label="Vista">
+  <button class="chip" type="button" data-v="preferencia" aria-pressed="true">Preferencia</button>
+  <button class="chip" type="button" data-v="aprobacion" aria-pressed="false">Aprobación</button>
+</div>
+
+<style>
+  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:14px 18px;border-bottom:1px solid var(--line);}
+  .legend span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-dim);}
+  .dot{width:9px;height:9px;border-radius:2px;display:inline-block;}
+  #board{padding:16px 16px 4px;display:grid;gap:14px;}
+  .box{border:1px solid var(--line);border-radius:12px;background:rgba(22,29,37,.9);padding:12px 12px 6px;}
+  .box-t{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-soft);margin:0 0 8px;}
+  .box-t small{color:var(--ink-dim);text-transform:none;letter-spacing:0;font-size:11.5px;}
+  .row{width:100%;display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:9px 0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;}
+  .row:first-of-type{border-top:0;}
+  .sw{height:28px;border-radius:5px;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#fff;}
+  .sw.trend{opacity:.55;border:1.5px dashed rgba(255,255,255,.55);}
+  .row b{font-size:14.5px;display:block;}
+  .row small{color:var(--ink-dim);font-size:11.5px;}
+  .row .v{font-family:"SFMono-Regular",Consolas,monospace;font-weight:700;font-size:14px;}
+  .box.gray{border-style:dashed;background:rgba(27,35,43,.7);}
+  .box.gray p{margin:0 0 8px;color:var(--ink-dim);font-size:12.5px;line-height:1.5;}
+  .board-note{font-size:11px;color:var(--ink-dim);text-align:center;padding:4px 18px 10px;line-height:1.5;}
+  .rank{padding:4px 18px 14px;}
+  .rank-t{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-soft);margin:0 0 8px;}
+  .rank .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;}
+  .rank .chips .chip{padding:5px 11px;font-size:12px;min-height:34px;}
+  .rrow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px;cursor:pointer;}
+  .rrow small{display:block;color:var(--ink-dim);font-size:11px;}
+  .rrow .v{font-family:"SFMono-Regular",Consolas,monospace;font-weight:700;}
+</style>
+<div class="legend" id="legend"></div>
+<div id="board" aria-label="Municipios de Yucatán"></div>
+<p class="board-note" id="boardNote"></p>
+<div class="rank" id="rank" hidden></div>
+
+<style>
+  .footer-links{display:flex;flex-wrap:wrap;gap:10px 18px;padding:14px 18px 32px;justify-content:center;}
+  .footer-links a{text-decoration:none;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:8px;border:1px solid rgba(75,141,255,.45);background:rgba(75,141,255,.08);color:var(--blue-chip);}
+  .pill-foot{display:flex;justify-content:center;margin:0;}
+  .pill-foot .pill{margin:0;font-size:15px;padding:5px 16px 5px 6px;}
+  .pill-foot .pill i{width:26px;height:26px;font-size:15px;}
+  .credit{text-align:center;color:var(--ink-dim);font-size:11px;padding:14px 18px 24px;}
+</style>
+<div class="footer-links">
+  <a href="https://careo27.vercel.app/">🗺️ Gubernaturas (Careo 27)</a>
+  <a href="#" aria-disabled="true">📋 Metodología</a>
+  <a href="#" aria-disabled="true">📊 Datos por municipio y mes</a>
+</div>
+<div class="pill-foot"><span class="pill"><i>#</i>Careo<b>27</b></span></div>
+<p class="credit">Elaborado por @o0vallee</p>
+</div>
+
+<style>
+  #overlay{position:fixed;inset:0;background:rgba(6,8,10,.72);display:none;align-items:flex-end;justify-content:center;z-index:50;}
+  #overlay.show{display:flex;}
+  #sheet{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background-color:var(--panel);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='130'%3E%3Ctext x='-20' y='75' font-family='-apple-system,sans-serif' font-weight='700' font-size='20' fill='white' fill-opacity='0.055' transform='rotate(-26 110 65)'%3E%40o0vallee%3C/text%3E%3C/svg%3E");
+    border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding:20px 18px 28px;animation:up .18s ease-out;}
+  @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+  .sheet-tag{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+  #sheet h2{margin:0;font-size:20px;}
+  #closeBtn{background:none;border:1px solid var(--line);color:var(--ink-dim);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;flex:none;}
+  .meta{color:var(--ink-dim);font-size:12px;margin-bottom:4px;}
+  .state-updated{color:var(--warn);font-size:11.5px;font-weight:600;margin-bottom:18px;}
+  .careo-title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-soft);margin-bottom:8px;}
+  .careo-scenario{margin-bottom:16px;padding:12px;border-radius:8px;background:rgba(224,167,46,.06);border:1px solid rgba(224,167,46,.25);}
+  .careo-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;font-size:13px;}
+  .careo-item{margin-bottom:12px;}
+  .careo-bar{height:10px;border-radius:5px;background:#0d1217;overflow:hidden;}
+  .careo-bar-fill{height:100%;width:100%;border-radius:5px;opacity:.25;}
+  .careo-name{font-weight:700;min-width:0;overflow-wrap:anywhere;}
+  .careo-pct{flex-shrink:0;font-weight:700;}
+  .careo-source{font-size:11px;color:var(--ink-dim);margin-top:8px;line-height:1.45;}
+  .careo-empty{font-size:12px;color:var(--ink-dim);font-style:italic;padding:10px 0;}
+  .tl-wrap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;}
+  .tl-title{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);margin-bottom:8px;}
+  .tl-box{height:120px;border:1px dashed var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--ink-dim);padding:10px;}
+  .tl-sample{margin-top:10px;text-align:center;font-size:12.5px;font-weight:700;}
+  .tl-sample-note{margin-top:3px;text-align:center;font-size:10.5px;color:var(--ink-dim);line-height:1.4;}
+</style>
+<div id="overlay">
+  <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName">
+    <div class="sheet-tag"><span class="pill"><i>#</i>Careo<b>27</b></span><span class="pill"><i>#</i>Yucatán<b>2027</b></span></div>
+    <div class="top"><h2 id="sName">—</h2><button id="closeBtn" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="meta" id="sMeta"></div>
+    <div class="state-updated" id="sUpd"></div>
+    <div id="sMain"></div>
+    <div id="sNotes"></div>
+    <p class="credit" style="border-top:1px solid var(--line);margin-top:16px">Elaborado por @o0vallee</p>
+  </div>
+</div>
+
+<style>
+  .det-wrap{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;}
+  .det-title{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-soft);margin-bottom:4px;}
+  .det-sub{font-size:12px;color:var(--ink-dim);margin-bottom:8px;line-height:1.5;}
+  .dt{border-collapse:collapse;width:100%;font-size:12.5px;table-layout:fixed;}
+  .dt th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-dim);text-align:left;padding:6px 4px;font-weight:700;vertical-align:bottom;}
+  .dt th.c{text-align:right;text-transform:none;letter-spacing:0;font-size:11.5px;line-height:1.2;}
+  .dt th.c span{display:block;font-weight:800;}
+  .dt th.c small{display:block;font-size:9.5px;color:var(--ink-dim);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+  .dt tr.avg th{background:#1b232d;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:9px 4px;text-transform:none;letter-spacing:0;}
+  .dt tr.avg th.h{font-size:12px;font-weight:800;color:var(--ink);}
+  .dt tr.avg th.v,.dt td.v{text-align:right;font-family:"SFMono-Regular",Consolas,monospace;font-weight:700;white-space:nowrap;}
+  .dt td{padding:8px 4px;border-bottom:1px solid var(--line);}
+  .dt td.h{font-weight:600;line-height:1.25;}
+  .dt td.h small{display:block;color:var(--ink-dim);font-weight:500;font-size:10.5px;margin-top:2px;}
+  .w{color:var(--warn);font-size:11px;}
+  .tag{display:inline-block;font-size:10px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:4px;border:1px solid currentColor;}
+  .t-pend{color:var(--ink-dim)}.t-lim{color:var(--warn)}.t-aud{color:var(--blue-soft)}.t-out{color:#ff8a9a}
+  .det-fn{font-size:11.5px;color:#c4ced6;line-height:1.55;margin:10px 0 0;}
+  .det-fn.dim{color:var(--ink-dim);}
+  .conflict-btn{background:rgba(224,167,46,.1);color:#f2d99a;border:1px solid rgba(224,167,46,.4);border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;text-align:left;margin-top:14px;}
+  .conflict-panel{display:none;margin-top:10px;}
+  .conflict-panel.show{display:block;}
+  .conflict-item{padding:10px 12px;border-radius:8px;margin-bottom:8px;background:rgba(224,167,46,.08);border:1px solid rgba(224,167,46,.3);font-size:12px;line-height:1.5;color:#f2d99a;}
+  .conflict-item b{color:#fff;}
+  .t-emp{color:#f2d99a}
+  .box.gray p.names{font-size:12px;line-height:1.7;color:#7f8c97;margin:0 0 8px}
+  details.doc{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;font-size:12px;color:#c4ced6}
+  details.doc summary{cursor:pointer;color:var(--blue-soft);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  details.doc p{margin:8px 0 0;line-height:1.5}
+  .dt.apr td.v{color:var(--blue-chip)}
+  .careo-bar-fill{width:auto}
+</style>
+
+<script>
+/*DATA*/window.DATA={"generado":"2026-12-03","mes_actual":"2026-12","mes_actual_txt":"diciembre","municipios":[{"cve":"31041","id":"kanasin","ab":"KAN","nombre":"Kanasín","alcalde":"Edwin José Bojórquez Ramírez","alcalde_verificado":true,"poblacion_2020":141939,"alcalde_fuente":"kanasin.gob.mx (captura enviada por el usuario, 3 dic 2026)","pref":null,"apr":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"filas":[{"casa":"Demoscopia Digital","metrica":"aprobacion","txt":"52.4","valor":52.4,"f":"27–30 nov","n":"n 1,000","metodo":"Llamadas telefónicas con marcación y captura digital multiagente","posicion":"4.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":true,"aud":false},{"casa":"SRC","metrica":"aprobacion","txt":"45.2","valor":45.2,"f":"22–24 nov","n":"n 1,000","metodo":"IVR a celulares (RDD)","posicion":"5.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":false,"aud":false}],"rango":{"min":45.2,"max":52.4,"k":2,"minTxt":"45.2","maxTxt":"52.4"}}},{"cve":"31050","id":"merida","ab":"MID","nombre":"Mérida","alcalde":"Cecilia Patrón Laviada","alcalde_verificado":true,"poblacion_2020":995129,"pref":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"relleno":"careo","lider":"pan","segundo":"morena","valor":39.6,"empate":false,"careo":{"mes":"2026-11","cands":[{"nm":"Cecilia Patrón","p":"pan","v":39.6,"k":2},{"nm":"Liborio Vidal","p":"morena","v":31.5,"k":2},{"nm":"Javier Osante","p":"mc","v":3,"k":1}],"rows":[{"id":"mid-electoralia-20261124","h":"Electoralia","f":"20–24 nov","n":2500,"peso":2500,"tope":null,"lim":false,"aud":false,"w":false,"vals":{"Cecilia Patrón|pan":40,"Liborio Vidal|morena":34,"Javier Osante|mc":3},"esc":"Escenario 1","doc":["Escenario 2 (con Elías Lixa): Elías Lixa 40, Liborio Vidal 35, Javier Osante 3"]},{"id":"mid-sondia-20261102","h":"Sondia","f":"26 oct–2 nov","n":425,"peso":400,"tope":400,"lim":true,"aud":false,"w":true,"vals":{"Cecilia Patrón|pan":37,"Liborio Vidal|morena":15.8},"esc":"Patrón vs Vidal","doc":["Patrón vs Baeza: Cecilia Patrón 38.4, Estefanía Baeza 18.4","Patrón vs Brito: Cecilia Patrón 37.9, Óscar Brito 16.5"]}],"k":2,"nota":"Promedio ponderado por tamaño de muestra de los careos del mes en curso: 2 mediciones.","precaucion":"⚠ Precaución: 3.º lugar (Javier Osante) depende de una sola encuesta.","empate":false},"tendencia":{"meses":[{"mes":"2026-11","lab":"Nov 26","n_enc":4,"partidos":[{"p":"pan","v":40.8,"k":4},{"p":"morena","v":31,"k":4},{"p":"mc","v":3.9,"k":4},{"p":"pri","v":2.5,"k":4},{"p":"pvem","v":1.8,"k":3},{"p":"pt","v":0.3,"k":3},{"p":"somos","v":0,"k":1},{"p":"paz","v":0,"k":1}],"mostrar":["pan","morena"],"enc":[{"h":"Electoralia","tipo":"careo y partido","peso":2500,"lim":false,"w":false,"vals":{"pan":40.5,"morena":33.3,"mc":3.5,"pvem":2,"pri":1,"pt":0,"somos":0,"paz":0}},{"h":"Sondia","tipo":"careo y partido","peso":400,"lim":true,"w":true,"vals":{"pan":35.8,"morena":19.8,"mc":4.9,"pri":3.2}},{"h":"Rubrum","tipo":"solo partido","peso":600,"lim":false,"w":false,"vals":{"pan":42.7,"morena":30.5,"pri":6.2,"mc":4.5,"pvem":1.5,"pt":0.5}},{"h":"Massive Caller","tipo":"solo partido","peso":600,"lim":false,"w":true,"vals":{"pan":43.6,"morena":29.2,"pri":4.8,"mc":4.5,"pt":1.3,"pvem":1}}]}],"nota":"Cada punto es el promedio ponderado por tamaño de muestra de las encuestas de ese mes (careos e intención de voto por partido). Nov 26: 4 encuestas.","precaucion":null},"muestra":{"m":"Nov 26","n":2500,"k":1,"dig":1},"conflict":[["Sondia","Casa nueva y digital: 343 de 425 entrevistas por WhatsApp, reclutadas con anuncios en Facebook e Instagram; 82 por teléfono. Entra con peso limitado. Indicio de conflicto de interés: una columna de El Economista (3 sep 2026) señala que la consultora detrás del seguimiento tiene como clienta a la alcaldesa (una sola fuente, de opinión). Se incluye con advertencia."],["Massive Caller","Casa con advertencia fuerte por su exactitud en la elección de 2024. Su ficha declara tasa de rechazo de 95% y resultados sin ponderar. Su peso se diluye al combinarse con las demás fuentes del municipio. Se incluye con advertencia."]],"documentado":[{"h":"Electoralia","l":"Candidato de Morena","k":[["Liborio Vidal",25],["Óscar Brito",19],["Estefanía Baeza",9],["Aún no sabe",47]]},{"h":"Electoralia","l":"Candidato de la «coalición PAN PRI» (así la rotula la casa)","k":[["Cecilia Patrón",63],["Elías Lixa",8],["Álvaro Cetina",2],["Aún no sabe",27]]},{"h":"Electoralia","l":"Candidato de MC","k":[["Javier Osante",7],["Otro",25],["Aún no sabe",68]]},{"h":"Rubrum","l":"Candidato del PAN","k":[["Cecilia Patrón Laviada",92.4],["Elías Lixa Abimerhi",4.5],["Álvaro Cetina Puerto",3.1]]},{"h":"Rubrum","l":"Candidato del PRI","k":[["Angélica Araujo",31.1],["Rafael Echazarreta",24.1],["Rafael Jesús Pérez",20.7],["Eloy Quiroz Ávila",17.2],["Eduardo Alam Bentata",6.9]]},{"h":"Rubrum","l":"Candidato de Morena","k":[["Oscar Brito Zapata",42.6],["Liborio Vidal Aguilar",27.1],["Estefanía Baeza Martínez",16.3],["Susana Gamboa Salazar",14]]},{"h":"Rubrum","l":"Candidato de MC","k":[["Gerardo Ocampo",58.3],["Javier Osante",41.7]]},{"h":"Rubrum","l":"Candidato del PVEM","k":[["Jorge Carlos Ramírez Marín",95.2],["Daniela Pompeyo Santiago",4.8]]},{"h":"Massive Caller","l":"Candidato del PAN (entre quienes votarían PAN)","k":[["Cecilia Patrón Laviada",70.9],["Elías Lixa",7.1],["Álvaro Cetina",3.5],["Otro",4.3],["Aún no decide",14.2]]},{"h":"Massive Caller","l":"Candidato del PRI (entre quienes votarían PRI)","k":[["Rafael Echazarreta Torres",29.2],["Jorge Rodríguez del Moral",7.5],["Diana Molina Aguiar",4.2],["Gabriela Patricia Santinelli Recio",3.3],["Otro",22.5],["Aún no decide",33.3]]},{"h":"Massive Caller","l":"Candidato de Morena (entre quienes votarían Morena)","k":[["Oscar Brito Zapata",27.8],["Liborio Vidal Aguilar",18.1],["Susana Gamboa Salazar",9],["Estefanía Baeza Martínez",6.3],["Otro",16.7],["Aún no decide",22.1]]},{"h":"Massive Caller","l":"Candidato de MC (entre quienes votarían MC)","k":[["Javier Osante Solís",26.1],["Vida Gómez",23.3],["Nayelli Hernández Crespo",16.7],["Gerardo Ocampo",11.7],["Larissa Acosta Escalante",1.7],["Otro",9.4],["Aún no decide",11.1]]},{"h":"Massive Caller","l":"¿Votaría por Cecilia Patrón si buscara reelegirse?","k":[["Sí",60.5],["No",39.5]]}],"excluidas":[{"h":"Question Mark","f":"19–20 oct","motivo":"Campo 19-20 oct 2026: fuera de la ventana (la serie arranca en noviembre). Publicada por El Heraldo el 1 dic. Solo cuenta para la base de octubre."}]},"apr":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"filas":[{"casa":"Demoscopia Digital","metrica":"aprobacion","txt":"65.4","valor":65.4,"f":"27–30 nov","n":"n 1,000","metodo":"Llamadas telefónicas con marcación y captura digital multiagente","posicion":"1.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":true,"aud":false},{"casa":"Cripeso","metrica":"aprobacion","txt":"61.98","valor":61.98,"f":"12–26 nov","n":"n 64,600 en total nacional","metodo":"Electrónica","posicion":"5.º de 75 nacional","sin_ficha":false,"digital":true,"w":true,"aud":false},{"casa":"SRC","metrica":"aprobacion","txt":"59.6","valor":59.6,"f":"22–24 nov","n":"n 1,000","metodo":"IVR a celulares (RDD)","posicion":"1.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":false,"aud":false},{"casa":"Algoritmo","metrica":"aprobacion","txt":"53","valor":53,"f":"19–21 nov","n":"n entre 600 y 1,000 por municipio","metodo":"Encuestas digitales por redes sociales","posicion":"4.º de 31 capitales","sin_ficha":false,"digital":true,"w":true,"aud":false},{"casa":"DatoMetría","metrica":"aprobacion","txt":"68.7","valor":68.7,"f":"16–19 nov","n":"n 19,200 nacionales repartidas por población estatal; sin n por municipio","metodo":"IVR (telefónica automatizada)","posicion":"6.º del top 10 (de 130 alcaldes medidos)","sin_ficha":false,"digital":false,"w":false,"aud":true},{"casa":"LaEncuesta.mx","metrica":"aprobacion","txt":"62.2","valor":62.2,"f":"17–19 nov","n":"n 1,000","metodo":"Telefónica CATI a celulares, probabilística","posicion":"4.º de 47 nacional","sin_ficha":false,"digital":false,"w":false,"aud":false},{"casa":"MetriK","metrica":"aprobacion","txt":"54.3","valor":54.3,"f":"2–12 nov","n":"n 400","metodo":"No declarado (muestreo probabilístico estratificado)","posicion":"9.º del top 10","sin_ficha":false,"digital":false,"w":true,"aud":false},{"casa":"GobernArte","metrica":"aprobacion","txt":"62.9","valor":62.9,"f":"1–4 nov","n":"n 550 (promedio por capital)","metodo":"Digital, app Odiseo; rechazo 52%","posicion":"4.º de 31 capitales","sin_ficha":false,"digital":true,"w":true,"aud":false},{"casa":"México Elige","metrica":"aprobacion","txt":"63.7","valor":63.7,"f":"28 oct–4 nov","n":"n 3,000 nacionales; sin n por capital","metodo":"Digital en plataformas de Meta (Facebook e Instagram), ponderación IPF","posicion":"3.º de 31 capitales","sin_ficha":false,"digital":true,"w":true,"aud":false},{"casa":"MetaMetrics","metrica":"escala","txt":"63.5","valor":63.5,"f":"17–22 nov","n":"n 1,500 encuestas digitales; no queda claro si en total o por capital","metodo":"Digital, app Odiseo","posicion":"2.º de 31 capitales","sin_ficha":false,"digital":true,"w":true,"aud":false},{"casa":"CE Research","metrica":"satisfaccion","txt":"71","valor":71,"f":"21–25 nov","n":"n 400","metodo":"Telefónica robotizada","posicion":"2.º de 52 Grandes Urbes","sin_ficha":false,"digital":false,"w":false,"aud":false}],"rango":{"min":53,"max":68.7,"k":9,"minTxt":"53","maxTxt":"68.7"}}},{"cve":"31059","id":"progreso","ab":"PRG","nombre":"Progreso","alcalde":"Erik Rihani González","alcalde_verificado":true,"poblacion_2020":66008,"pref":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"relleno":"tendencia","lider":"morena","segundo":"pan","valor":48.4,"empate":false,"careo":null,"tendencia":{"meses":[{"mes":"2026-11","lab":"Nov 26","n_enc":1,"partidos":[{"p":"morena","v":48.4,"k":1},{"p":"pan","v":15.8,"k":1},{"p":"pri","v":7.7,"k":1},{"p":"pvem","v":3.9,"k":1},{"p":"pt","v":3.2,"k":1},{"p":"mc","v":2.6,"k":1}],"mostrar":["morena","pan"],"enc":[{"h":"Massive Caller","tipo":"solo partido","peso":600,"lim":false,"w":true,"vals":{"morena":48.4,"pan":15.8,"pri":7.7,"pvem":3.9,"pt":3.2,"mc":2.6}}]}],"nota":"Cada punto es el promedio ponderado por tamaño de muestra de las encuestas de ese mes (careos e intención de voto por partido). Nov 26: 1 encuesta.","precaucion":"⚠ Precaución: el punto de noviembre depende de una sola encuesta."},"muestra":null,"conflict":[["Massive Caller","Casa con advertencia fuerte por su exactitud en la elección de 2024. Su ficha declara tasa de rechazo de 95% y resultados sin ponderar. Su peso se diluye al combinarse con las demás fuentes del municipio. Se incluye con advertencia."]],"documentado":[{"h":"Massive Caller","l":"Candidato del PAN (entre quienes votarían PAN)","k":[["Erik Rihani González",55.9],["Julián Zacarías Curi",17.1],["María Teresa «Mari Tere» Bates Hevia",11.2],["Jorge Romario García Ramírez",5.3],["Otro",4.7],["Aún no decide",5.8]]},{"h":"Massive Caller","l":"Candidato del PRI (entre quienes votarían PRI)","k":[["Alhelí Hernández",25],["Gaspar Quintal Parra",20],["Otro",33.3],["Aún no decide",21.7]]},{"h":"Massive Caller","l":"Candidato de Morena (entre quienes votarían Morena)","k":[["Lila Rosa Frías Castillo",38.8],["María Esther Magadan Alonzo",34.3],["Otro",14.2],["Aún no decide",12.7]]},{"h":"Massive Caller","l":"¿Votaría por Erik Rihani si buscara reelegirse?","k":[["No",69.2],["Sí",30.8]]}],"excluidas":[]},"apr":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"filas":[{"casa":"Demoscopia Digital","metrica":"aprobacion","txt":"56.3","valor":56.3,"f":"27–30 nov","n":"n 1,000","metodo":"Llamadas telefónicas con marcación y captura digital multiagente","posicion":"2.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":true,"aud":false},{"casa":"SRC","metrica":"aprobacion","txt":"54.5","valor":54.5,"f":"22–24 nov","n":"n 1,000","metodo":"IVR a celulares (RDD)","posicion":"4.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":false,"aud":false},{"casa":"GobernArte","metrica":"aprobacion","txt":"53.7","valor":53.7,"f":"17–22 nov","n":"n 450 (unas 450 por municipio (promedio))","metodo":"Digital, app Odiseo","posicion":"1.º en Municipios Turísticos","sin_ficha":false,"digital":true,"w":true,"aud":false}],"rango":{"min":53.7,"max":56.3,"k":3,"minTxt":"53.7","maxTxt":"56.3"}}},{"cve":"31096","id":"tizimin","ab":"TIZ","nombre":"Tizimín","alcalde":"Carlos Adrián Quiroz Osorio","alcalde_verificado":true,"poblacion_2020":80672,"pref":null,"apr":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"filas":[{"casa":"Demoscopia Digital","metrica":"aprobacion","txt":"51.9","valor":51.9,"f":"27–30 nov","n":"n 1,000","metodo":"Llamadas telefónicas con marcación y captura digital multiagente","posicion":"5.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":true,"aud":false},{"casa":"SRC","metrica":"aprobacion","txt":"55.2","valor":55.2,"f":"22–24 nov","n":"n 1,000","metodo":"IVR a celulares (RDD)","posicion":"3.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":false,"aud":false}],"rango":{"min":51.9,"max":55.2,"k":2,"minTxt":"51.9","maxTxt":"55.2"}}},{"cve":"31102","id":"valladolid","ab":"VAL","nombre":"Valladolid","alcalde":"Homero Novelo Burgos","alcalde_verificado":true,"poblacion_2020":85460,"pref":null,"apr":{"mes":"2026-11","mesTxt":"noviembre","cerrado":true,"filas":[{"casa":"Demoscopia Digital","metrica":"aprobacion","txt":"54.2","valor":54.2,"f":"27–30 nov","n":"n 1,000","metodo":"Llamadas telefónicas con marcación y captura digital multiagente","posicion":"3.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":true,"aud":false},{"casa":"SRC","metrica":"aprobacion","txt":"56.3","valor":56.3,"f":"22–24 nov","n":"n 1,000","metodo":"IVR a celulares (RDD)","posicion":"2.º de 5 en Yucatán","sin_ficha":false,"digital":false,"w":false,"aud":false},{"casa":"GobernArte","metrica":"aprobacion","txt":"56.4","valor":56.4,"f":"17–22 nov","n":"n 450 (unas 450 por municipio (promedio))","metodo":"Digital, app Odiseo","posicion":"5.º de 10 en Pueblos Mágicos","sin_ficha":false,"digital":true,"w":true,"aud":false}],"rango":{"min":54.2,"max":56.4,"k":3,"minTxt":"54.2","maxTxt":"56.4"}}}],"sin_pref":["Abalá","Acanceh","Akil","Baca","Bokobá","Buctzotz","Cacalchén","Calotmul","Cansahcab","Cantamayec","Celestún","Cenotillo","Conkal","Cuncunul","Cuzamá","Chacsinkín","Chankom","Chapab","Chemax","Chicxulub Pueblo","Chichimilá","Chikindzonot","Chocholá","Chumayel","Dzan","Dzemul","Dzidzantún","Dzilam de Bravo","Dzilam González","Dzitás","Dzoncauich","Espita","Halachó","Hocabá","Hoctún","Homún","Huhí","Hunucmá","Ixil","Izamal","Kanasín","Kantunil","Kaua","Kinchil","Kopomá","Mama","Maní","Maxcanú","Mayapán","Mocochá","Motul","Muna","Muxupip","Opichén","Oxkutzcab","Panabá","Peto","Quintana Roo","Río Lagartos","Sacalum","Samahil","Sanahcat","San Felipe","Santa Elena","Seyé","Sinanché","Sotuta","Sucilá","Sudzal","Suma","Tahdziú","Tahmek","Teabo","Tecoh","Tekal de Venegas","Tekantó","Tekax","Tekit","Tekom","Telchac Pueblo","Telchac Puerto","Temax","Temozón","Tepakán","Tetiz","Teya","Ticul","Timucuy","Tinum","Tixcacalcupul","Tixkokob","Tixméhuac","Tixpéhual","Tizimín","Tunkás","Tzucacab","Uayma","Ucú","Umán","Valladolid","Xocchel","Yaxcabá","Yaxkukul","Yobaín"],"sin_apr":["Abalá","Acanceh","Akil","Baca","Bokobá","Buctzotz","Cacalchén","Calotmul","Cansahcab","Cantamayec","Celestún","Cenotillo","Conkal","Cuncunul","Cuzamá","Chacsinkín","Chankom","Chapab","Chemax","Chicxulub Pueblo","Chichimilá","Chikindzonot","Chocholá","Chumayel","Dzan","Dzemul","Dzidzantún","Dzilam de Bravo","Dzilam González","Dzitás","Dzoncauich","Espita","Halachó","Hocabá","Hoctún","Homún","Huhí","Hunucmá","Ixil","Izamal","Kantunil","Kaua","Kinchil","Kopomá","Mama","Maní","Maxcanú","Mayapán","Mocochá","Motul","Muna","Muxupip","Opichén","Oxkutzcab","Panabá","Peto","Quintana Roo","Río Lagartos","Sacalum","Samahil","Sanahcat","San Felipe","Santa Elena","Seyé","Sinanché","Sotuta","Sucilá","Sudzal","Suma","Tahdziú","Tahmek","Teabo","Tecoh","Tekal de Venegas","Tekantó","Tekax","Tekit","Tekom","Telchac Pueblo","Telchac Puerto","Temax","Temozón","Tepakán","Tetiz","Teya","Ticul","Timucuy","Tinum","Tixcacalcupul","Tixkokob","Tixméhuac","Tixpéhual","Tunkás","Tzucacab","Uayma","Ucú","Umán","Xocchel","Yaxcabá","Yaxkukul","Yobaín"],"total":106,"rank":{"Demoscopia Digital":[{"cve":"31050","txt":"65.4","alcalde":"Cecilia Patrón Laviada","pos":"1.º de 5 en Yucatán"},{"cve":"31059","txt":"56.3","alcalde":"Erik Rihani González","pos":"2.º de 5 en Yucatán"},{"cve":"31102","txt":"54.2","alcalde":"Homero Novelo Burgos","pos":"3.º de 5 en Yucatán"},{"cve":"31041","txt":"52.4","alcalde":"Edwin José Bojórquez Ramírez","pos":"4.º de 5 en Yucatán"},{"cve":"31096","txt":"51.9","alcalde":"Carlos Adrián Quiroz Osorio","pos":"5.º de 5 en Yucatán"}],"SRC":[{"cve":"31050","txt":"59.6","alcalde":"Cecilia Patrón Laviada","pos":"1.º de 5 en Yucatán"},{"cve":"31102","txt":"56.3","alcalde":"Homero Novelo Burgos","pos":"2.º de 5 en Yucatán"},{"cve":"31096","txt":"55.2","alcalde":"Carlos Adrián Quiroz Osorio","pos":"3.º de 5 en Yucatán"},{"cve":"31059","txt":"54.5","alcalde":"Erik Rihani González","pos":"4.º de 5 en Yucatán"},{"cve":"31041","txt":"45.2","alcalde":"Edwin José Bojórquez Ramírez","pos":"5.º de 5 en Yucatán"}]},"mes_rank":"2026-11","mes_rank_txt":"noviembre","bases":[{"mes":"2026-10","n":800,"k":1,"tope":400,"fija":true,"fuentes":["mid-questionmark-20261020"]}]};/*FIN DATA*/
+</script>
+<script>/*APP*/
+(function(){
+"use strict";
+window.addEventListener("error",function(e){var b=document.getElementById("board");if(b&&!b.dataset.err){b.dataset.err="1";b.innerHTML='<div style="color:#ff8a9a;font:12px monospace;padding:14px;white-space:pre-wrap">Error al cargar:\n'+(e.message||"")+'</div>';}});
+const COLOR={morena:"#a6192e",pan:"#1c3f94",pri:"#1e8f5f",mc:"#ff6b00",pvem:"#6fb92c",ind:"#8a8f98",pt:"#e8262e",somos:"#e4007c",paz:"#6f2c91",other:"#5b6b78"};
+const DET_COL={morena:"#e0425a",pan:"#4b7dff",pri:"#2fb27d",mc:"#ff7a1a",pvem:"#8fd14f",pt:"#ff5a5f",somos:"#ff4fa8",paz:"#9b5bc0",ind:"#9aa4ae"};
+const AB={morena:"MORENA",pan:"PAN",pri:"PRI",mc:"MC",pvem:"PVEM",pt:"PT",somos:"SOMOS",paz:"PAZ",ind:"IND"};
+const LABELS={morena:"Morena",pan:"PAN",pri:"PRI",mc:"Mov. Ciudadano",pvem:"PVEM",pt:"PT",somos:"Somos",paz:"PAZ",ind:"Independiente"};
+const MET={aprobacion:"Aprobación",escala:"Escala 0–100",satisfaccion:"Satisfacción"};
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s);
+const fmt=v=>(Math.round(v*10)/10).toFixed(1);
+const D=window.DATA; if(!D){$("#board").textContent="Sin datos: correr scripts/build.js";return;}
+const M=D.municipios;
+const CASAS_RANK=Object.keys(D.rank);
+let view="preferencia",casa=CASAS_RANK[0];
+
+$("#corte").textContent="Corte: "+(M.some(m=>m.pref&&m.pref.cerrado)||M.some(m=>m.apr&&m.apr.cerrado)?"noviembre 2026 · mes cerrado (aún sin encuestas de "+D.mes_actual_txt+")":"mes en curso");
+$("#eyebrow").textContent="Proceso electoral 2026–2027 · Actualizado "+D.generado.split("-").reverse().join("/");
+
+function swatch(lider,segundo,empate,trend,ab){
+  const a=COLOR[lider]||COLOR.other;
+  const bg=empate&&segundo?`linear-gradient(to bottom right,${a} 0,${a} 64.6%,${COLOR[segundo]} 64.6%)`:a;
+  return `<span class="sw${trend?" trend":""}" style="background:${bg}">${esc(ab)}</span>`;
+}
+function legend(){
+  $("#legend").innerHTML = view==="preferencia"
+   ? ["morena","pan","pri","mc"].map(p=>`<span><i class="dot" style="background:${COLOR[p]}"></i>${LABELS[p]}</span>`).join("")
+     + `<span><i class="dot" style="background:linear-gradient(to bottom right,#9aa7b4 0,#9aa7b4 64.6%,#e0a72e 64.6%)"></i>Esquina: 2.º lugar a menos de 2 pts</span>`
+     + `<span><i class="dot" style="background:#9aa7b4;opacity:.55;outline:1px dashed #fff"></i>Tono claro: solo tendencia por partido</span>`
+     + `<span><i class="dot" style="background:#1b232b;outline:1px dashed #93a1ad"></i>Sin encuestas</span>`
+   : `<span><i class="dot" style="background:var(--blue)"></i>Con aprobación en el mes (sin color de partido)</span><span><i class="dot" style="background:#1b232b;outline:1px dashed #93a1ad"></i>Sin datos</span>`;
+}
+function board(){
+  const pref=view==="preferencia";
+  const act=M.filter(m=>pref?m.pref:m.apr);
+  if(pref) act.sort((a,b)=>(a.pref.relleno==="careo"?0:1)-(b.pref.relleno==="careo"?0:1)||b.pref.valor-a.pref.valor);
+  else act.sort((a,b)=>(b.apr.filas.length-a.apr.filas.length)||a.nombre.localeCompare(b.nombre));
+  const off=pref?D.sin_pref:D.sin_apr;
+  const rows=act.map(m=>{
+    if(pref){const p=m.pref,trend=p.relleno==="tendencia";
+      const sub=trend?"Solo tendencia por partido · "+p.tendencia.meses[p.tendencia.meses.length-1].n_enc+" enc.":"Careo · "+p.careo.k+" encuestas · "+esc(p.careo.cands[0].nm);
+      const v=(trend?AB[p.lider]+" ":"")+fmt(p.valor)+"%";
+      return `<button class="row" type="button" data-id="${m.id}">${swatch(p.lider,p.segundo,p.empate,trend,m.ab)}<span><b>${esc(m.nombre)}${p.empate?' <span class="tag t-emp">Empate</span>':""}</b><small>${sub}${p.cerrado?" · "+p.mesTxt:""}</small></span><span class="v" style="color:${DET_COL[p.lider]}">${v}</span></button>`;}
+    const a=m.apr,r=a.rango;
+    return `<button class="row" type="button" data-id="${m.id}"><span class="sw" style="background:var(--blue)">${esc(m.ab)}</span><span><b>${esc(m.nombre)}</b><small>${a.filas.length} ${a.filas.length===1?"casa":"casas"} · ${esc(m.alcalde||"")}</small></span><span class="v">${r?(r.k>1?r.minTxt+"–"+r.maxTxt:r.minTxt)+"%":"—"}</span></button>`;
+  }).join("");
+  $("#board").innerHTML=`<div class="box"><div class="box-t">${pref?"Con encuestas de preferencia":"Con aprobación medida"}<small>${act.length} de ${D.total}</small></div>${rows}</div>`
+   + `<div class="box gray"><div class="box-t" style="color:var(--ink-dim)">Sin encuestas en el corte<small>${off.length} de ${D.total}</small></div><p class="names">${off.map(esc).join(" · ")}</p></div>`;
+  $("#boardNote").textContent = pref
+    ? "El color es el del puntero del careo vigente; sin careo, el de la tendencia por partido en tono claro. No se infiere nada de municipios vecinos."
+    : "La aprobación no se promedia entre casas ni define un ganador. La cifra es el rango entre casas que miden aprobación directa. Toca un municipio para ver cada casa.";
+  $("#rank").hidden = view!=="aprobacion";
+  if(view==="aprobacion") rank();
+}
+function rank(){
+  if(!CASAS_RANK.length){$("#rank").innerHTML="";return;}
+  const list=D.rank[casa];
+  $("#rank").innerHTML=`<p class="rank-t">Ranking de una sola casa · ${esc(D.mes_rank_txt)}</p><div class="chips">${CASAS_RANK.map(c=>`<button class="chip" type="button" data-casa="${esc(c)}" aria-pressed="${c===casa}">${esc(c)}</button>`).join("")}</div>`
+   + list.map((r,i)=>{const m=M.find(x=>x.cve===r.cve);return `<div class="rrow" data-id="${m.id}"><span class="num" style="color:var(--ink-dim)">${i+1}</span><span>${esc(m.nombre)}<small>${esc(r.alcalde)}</small></span><span class="v">${esc(r.txt)}%</span></div>`;}).join("")
+   + `<p class="careo-source">Orden y cifras de ${esc(casa)} en su propia medición. Nunca se mezclan casas en un mismo ranking.</p>`;
+}
+function careoHtml(m){
+  const p=m.pref,c=p.careo;
+  if(!c) return `<div class="careo-title">Careo vigente por candidato</div><div class="careo-empty">Sin careo por candidato en ${esc(p.mesTxt)}. El municipio se pinta con la tendencia por partido.</div>`;
+  const mx=Math.max(...c.cands.map(x=>x.v));
+  return `<div class="careo-title">Careo vigente por candidato · ${esc(p.mesTxt)}${p.cerrado?" (mes cerrado)":""}</div><div class="careo-scenario">`
+   + c.cands.map(x=>`<div class="careo-item"><div class="careo-row"><span class="careo-name" style="color:${DET_COL[x.p]}">(${AB[x.p]}) ${esc(x.nm)}</span><span class="careo-pct num">${fmt(x.v)}%</span></div><div class="careo-bar"><div class="careo-bar-fill" style="background:${COLOR[x.p]};opacity:.9;width:${(x.v/mx*100).toFixed(1)}%"></div></div></div>`).join("")
+   + `<div class="careo-source">${esc(c.nota)}${c.precaucion?"<br>"+esc(c.precaucion):""}${c.empate?"<br>Empate: menos de 2 puntos entre los dos primeros.":""}</div></div>`;
+}
+function trendSvg(t){
+  const ms=t.meses, parties=[...new Set(ms.flatMap(x=>x.mostrar))];
+  const W=300,H=130,pl=8,pr=8,pt=14,pb=22, vals=ms.flatMap(x=>x.partidos.filter(q=>parties.includes(q.p)).map(q=>q.v));
+  const hi=Math.min(100,Math.ceil((Math.max(...vals)+8)/10)*10), lo=0;
+  const X=i=>ms.length===1?W/2:pl+i*(W-pl-pr)/(ms.length-1), Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  const idx=k=>{const [y,mm]=k.split("-").map(Number);return y*12+mm;};
+  let g="";
+  for(const p of parties){
+    const pts=ms.map((x,i)=>{const q=x.partidos.find(z=>z.p===p);return q?{i,v:q.v,m:x.mes}:null;});
+    for(let i=1;i<pts.length;i++) if(pts[i]&&pts[i-1]&&idx(pts[i].m)-idx(pts[i-1].m)===1) g+=`<line x1="${X(i-1)}" y1="${Y(pts[i-1].v)}" x2="${X(i)}" y2="${Y(pts[i].v)}" stroke="${DET_COL[p]}" stroke-width="2"/>`;
+    pts.forEach(q=>{if(q)g+=`<circle cx="${X(q.i)}" cy="${Y(q.v)}" r="4" fill="${DET_COL[p]}"/><text x="${X(q.i)+8}" y="${Y(q.v)+4}" font-size="11" font-weight="700" fill="${DET_COL[p]}">${AB[p]} ${fmt(q.v)}</text>`;});
+  }
+  ms.forEach((x,i)=>g+=`<text x="${X(i)}" y="${H-6}" font-size="10.5" fill="#93a1ad" text-anchor="middle">${x.lab}</text>`);
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tendencia mensual por partido">${g}</svg>`;
+}
+function trendHtml(m){
+  const p=m.pref,t=p.tendencia,last=t.meses[t.meses.length-1];
+  const enc=last.enc.map(e=>`${esc(e.h)} (${esc(e.tipo)}${e.lim?", peso "+e.peso:""})${e.w?" ⚠":""}`).join("; ");
+  const otros=last.partidos.filter(q=>!last.mostrar.includes(q.p)).map(q=>AB[q.p]+" "+fmt(q.v)).join(" · ");
+  const mu=p.muestra;
+  return `<div class="tl-wrap"><div class="tl-title">Tendencia mensual por partido</div><div class="careo-source" style="margin:0 0 8px">${esc(t.nota)}${t.precaucion?"<br>"+esc(t.precaucion):""}</div>`
+   + trendSvg(t)
+   + (otros?`<div class="careo-source">Resto en ${esc(last.lab)}: ${otros}.</div>`:"")
+   + `<div class="careo-source">Entran en ${esc(last.lab)}: ${enc}.${t.meses.length<2?" Con un solo mes se muestran puntos; la línea empieza con dos meses seguidos.":""}</div>`
+   + (mu?`<div class="tl-sample">${mu.n?"n = "+mu.n.toLocaleString("es-MX")+" entrevistas de "+mu.k+(mu.k===1?" encuesta":" encuestas")+" del careo de "+esc(p.mesTxt)+".":"Solo encuestas digitales en el careo de "+esc(p.mesTxt)+"."}</div>${mu.dig?`<div class="tl-sample-note">Incluye ${mu.dig} ${mu.dig===1?"encuesta":"encuestas"} con peso limitado (digitales o de n no verificado); su muestra declarada no se suma.</div>`:""}`:"")
+   + `</div>`;
+}
+function detalleHtml(m){
+  const p=m.pref,c=p.careo; if(!c) return "";
+  const cols=c.cands.slice(0,3);
+  const th=cols.map(x=>`<th class="c"><span style="color:${DET_COL[x.p]}">${esc(x.nm.split(" ").slice(-1)[0])}</span><small>${AB[x.p]}</small></th>`).join("");
+  const avg=`<tr class="avg"><th class="h">Promedio ponderado</th>${cols.map(x=>`<th class="v" style="color:${DET_COL[x.p]}">${fmt(x.v)}</th>`).join("")}</tr>`;
+  const body=c.rows.map(r=>{const vs=cols.map(x=>r.vals[x.nm+"|"+x.p]),mx=Math.max(...vs.filter(v=>v!=null));
+    return `<tr><td class="h">${esc(r.h)}${r.w?' <span class="w">⚠</span>':""}${r.lim?'<span class="tag t-lim">peso limitado</span>':""}${r.aud?'<span class="tag t-aud">en auditoría</span>':""}<small>${esc(r.f)} · n ${r.n.toLocaleString("es-MX")}${r.lim?" · peso "+r.peso:""}</small></td>${cols.map((x,i)=>`<td class="v" style="color:${DET_COL[x.p]}">${vs[i]==null?"—":(vs[i]===mx?"<u>"+fmt(vs[i])+"</u>":fmt(vs[i]))}</td>`).join("")}</tr>`;}).join("");
+  const docs=c.rows.filter(r=>r.doc.length).map(r=>`${esc(r.h)}: ${r.doc.map(esc).join("; ")}`).join("<br>");
+  return `<div class="det-wrap"><div class="det-title">Detalle de las encuestas · ${esc(p.mesTxt)}</div><div class="det-sub">${c.rows.length} encuestas del mes, de la más reciente a la más antigua.</div>`
+   + `<table class="dt"><colgroup><col style="width:34%">${cols.map(()=>'<col style="width:22%">').join("")}</colgroup><thead><tr><th>Encuesta</th>${th}</tr>${avg}</thead><tbody>${body}</tbody></table>`
+   + `<p class="det-fn"><b>Criterio:</b> mes de fin de levantamiento. De cada casa entra el careo del nombre principal de cada partido (más casas y luego mayor promedio). El valor subrayado es el más alto de cada encuesta.</p>`
+   + (docs?`<p class="det-fn dim"><b>Escenarios documentados (no entran al careo):</b><br>${docs}</p>`:"")
+   + `<p class="det-fn dim">⚠ Casa con advertencia (sin trayectoria verificable, conflicto de interés, sanción, mal historial electoral, levantamiento digital o en redes sociales, o datos incompletos). Preferencia bruta, con indecisos.</p></div>`;
+}
+function extraHtml(m){
+  const p=m.pref; let h="";
+  if(p.documentado.length) h+=`<details class="doc"><summary>Preguntas documentadas (internas y reelección; no entran)</summary>${p.documentado.map(d=>`<p><b>${esc(d.h)}</b> · ${esc(d.l)}: ${d.k.map(([n,v])=>esc(n)+" "+fmt(v)).join(", ")}</p>`).join("")}</details>`;
+  if(p.excluidas.length) h+=`<p class="det-fn dim"><b>Fuera de la ventana:</b> ${p.excluidas.map(e=>esc(e.h)+" ("+esc(e.f)+")").join("; ")}. La serie arranca en noviembre de 2026.</p>`;
+  return h;
+}
+function aprHtml(m){
+  const a=m.apr,r=a.rango;
+  const tag=f=>(f.sin_ficha?'<span class="tag t-pend">sin ficha</span>':"")+(f.digital?'<span class="tag t-lim">digital</span>':"")+(f.aud?'<span class="tag t-aud">en auditoría</span>':"");
+  return `<div class="careo-title">Aprobación del alcalde · ${esc(a.mesTxt)}${a.cerrado?" (mes cerrado)":""}</div><div class="careo-source" style="margin:0 0 6px">${r?`Rango entre ${r.k} ${r.k===1?"casa":"casas"} de aprobación directa: <b>${r.k>1?esc(r.minTxt)+"–"+esc(r.maxTxt):esc(r.minTxt)}%</b>. Sin promedio entre casas.`:"Sin aprobación directa este mes."}</div>`
+   + `<table class="dt apr"><colgroup><col style="width:56%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>Casa</th><th>Métrica</th><th style="text-align:right">${esc(a.mesTxt.slice(0,3))}</th></tr></thead><tbody>`
+   + a.filas.map(f=>`<tr><td class="h">${esc(f.casa)}${f.w?' <span class="w">⚠</span>':""}${tag(f)}<small>${esc(f.f)} · ${esc(f.n)} · ${esc(f.metodo)}${f.posicion?" · "+esc(f.posicion):""}</small></td><td class="h" style="font-weight:500">${MET[f.metrica]}</td><td class="v">${esc(f.txt)}${f.metrica==="escala"?"":"%"}</td></tr>`).join("")
+   + `</tbody></table><p class="det-fn dim">Cada casa usa su propia pregunta, muestra y método; las cifras no se promedian. La escala 0–100 (MetaMetrics) y la satisfacción con servicios (CE Research) se muestran con su nombre y quedan fuera del rango. Orden: fecha de levantamiento, de la más reciente a la más antigua. La posición es la que cada casa publica en su propio ranking.</p>`;
+}
+function openSheet(id){
+  const m=M.find(x=>x.id===id);if(!m)return;
+  $("#sName").textContent=m.nombre;
+  $("#sMeta").textContent="Alcalde: "+(m.alcalde||"por verificar")+" · Elección 6 de junio de 2027";
+  const pref=view==="preferencia"&&m.pref;
+  $("#sUpd").textContent="📅 Datos de "+(pref?m.pref.mesTxt:(m.apr?m.apr.mesTxt:"—"))+" 2026 · actualizado "+D.generado.split("-").reverse().join("/");
+  $("#sMain").innerHTML = view==="preferencia" ? (m.pref?careoHtml(m)+trendHtml(m)+detalleHtml(m)+extraHtml(m):'<div class="careo-empty">Sin encuestas de preferencia en el corte.</div>') : (m.apr?aprHtml(m):'<div class="careo-empty">Sin aprobación medida en el corte.</div>');
+  const cf=pref?m.pref.conflict:[];
+  $("#sNotes").innerHTML = cf.length ? `<button class="conflict-btn" type="button" id="cbtn">⚠️ Notas de conflicto de interés y advertencias (${cf.length})</button><div class="conflict-panel" id="cpan">${cf.map(([s,t])=>`<div class="conflict-item"><b>${esc(s)}</b><br>${esc(t)}</div>`).join("")}</div>` : "";
+  const cb=$("#cbtn");if(cb)cb.onclick=()=>$("#cpan").classList.toggle("show");
+  $("#overlay").classList.add("show");$("#closeBtn").focus();
+}
+const close=()=>$("#overlay").classList.remove("show");
+$("#closeBtn").addEventListener("click",close);
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")close();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+document.addEventListener("click",e=>{
+  const v=e.target.closest(".views .chip");if(v){view=v.dataset.v;document.querySelectorAll(".views .chip").forEach(b=>b.setAttribute("aria-pressed",b===v));try{history.replaceState(null,"","#"+view)}catch(_){}render();return;}
+  const c=e.target.closest("[data-casa]");if(c){casa=c.dataset.casa;rank();return;}
+  const t=e.target.closest("[data-id]");if(t)openSheet(t.dataset.id);
+});
+function render(){legend();board();}
+const h0=(location.hash||"").slice(1);if(h0==="aprobacion"){view=h0;document.querySelectorAll(".views .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===view));}
+render();
+})();
+/*FIN APP*/</script>
+</body>
+</html>

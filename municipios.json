@@ -1,0 +1,961 @@
+{
+ "_fuente": "Claves y población 2020 del archivo «Municipios de Yucatán · INEGI» (enviado por el usuario, 3 dic 2026); 106 claves coinciden con gob.mx FM31Yucatan24.pdf. Única diferencia de nombre: 31095 (archivo: «Tixpéual»; se usa «Tixpéhual», confirmado por el usuario). Población total 2,320,898. Alcaldes: solo los 5 verificados.",
+ "municipios": [
+  {
+   "cve": "31001",
+   "id": "abala",
+   "ab": null,
+   "nombre": "Abalá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6550
+  },
+  {
+   "cve": "31002",
+   "id": "acanceh",
+   "ab": null,
+   "nombre": "Acanceh",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 16772
+  },
+  {
+   "cve": "31003",
+   "id": "akil",
+   "ab": null,
+   "nombre": "Akil",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 12285
+  },
+  {
+   "cve": "31004",
+   "id": "baca",
+   "ab": null,
+   "nombre": "Baca",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6195
+  },
+  {
+   "cve": "31005",
+   "id": "bokoba",
+   "ab": null,
+   "nombre": "Bokobá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2167
+  },
+  {
+   "cve": "31006",
+   "id": "buctzotz",
+   "ab": null,
+   "nombre": "Buctzotz",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 9159
+  },
+  {
+   "cve": "31007",
+   "id": "cacalchen",
+   "ab": null,
+   "nombre": "Cacalchén",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7490
+  },
+  {
+   "cve": "31008",
+   "id": "calotmul",
+   "ab": null,
+   "nombre": "Calotmul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3949
+  },
+  {
+   "cve": "31009",
+   "id": "cansahcab",
+   "ab": null,
+   "nombre": "Cansahcab",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4466
+  },
+  {
+   "cve": "31010",
+   "id": "cantamayec",
+   "ab": null,
+   "nombre": "Cantamayec",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2755
+  },
+  {
+   "cve": "31011",
+   "id": "celestun",
+   "ab": null,
+   "nombre": "Celestún",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 8389
+  },
+  {
+   "cve": "31012",
+   "id": "cenotillo",
+   "ab": null,
+   "nombre": "Cenotillo",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3736
+  },
+  {
+   "cve": "31013",
+   "id": "conkal",
+   "ab": null,
+   "nombre": "Conkal",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 16671
+  },
+  {
+   "cve": "31014",
+   "id": "cuncunul",
+   "ab": null,
+   "nombre": "Cuncunul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 1714
+  },
+  {
+   "cve": "31015",
+   "id": "cuzama",
+   "ab": null,
+   "nombre": "Cuzamá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5560
+  },
+  {
+   "cve": "31016",
+   "id": "chacsinkin",
+   "ab": null,
+   "nombre": "Chacsinkín",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3104
+  },
+  {
+   "cve": "31017",
+   "id": "chankom",
+   "ab": null,
+   "nombre": "Chankom",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4686
+  },
+  {
+   "cve": "31018",
+   "id": "chapab",
+   "ab": null,
+   "nombre": "Chapab",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3385
+  },
+  {
+   "cve": "31019",
+   "id": "chemax",
+   "ab": null,
+   "nombre": "Chemax",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 38934
+  },
+  {
+   "cve": "31020",
+   "id": "chicxulub-pueblo",
+   "ab": null,
+   "nombre": "Chicxulub Pueblo",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4497
+  },
+  {
+   "cve": "31021",
+   "id": "chichimila",
+   "ab": null,
+   "nombre": "Chichimilá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 9406
+  },
+  {
+   "cve": "31022",
+   "id": "chikindzonot",
+   "ab": null,
+   "nombre": "Chikindzonot",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4363
+  },
+  {
+   "cve": "31023",
+   "id": "chochola",
+   "ab": null,
+   "nombre": "Chocholá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4863
+  },
+  {
+   "cve": "31024",
+   "id": "chumayel",
+   "ab": null,
+   "nombre": "Chumayel",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3244
+  },
+  {
+   "cve": "31025",
+   "id": "dzan",
+   "ab": null,
+   "nombre": "Dzan",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6003
+  },
+  {
+   "cve": "31026",
+   "id": "dzemul",
+   "ab": null,
+   "nombre": "Dzemul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3622
+  },
+  {
+   "cve": "31027",
+   "id": "dzidzantun",
+   "ab": null,
+   "nombre": "Dzidzantún",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 8345
+  },
+  {
+   "cve": "31028",
+   "id": "dzilam-de-bravo",
+   "ab": null,
+   "nombre": "Dzilam de Bravo",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2936
+  },
+  {
+   "cve": "31029",
+   "id": "dzilam-gonzalez",
+   "ab": null,
+   "nombre": "Dzilam González",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6240
+  },
+  {
+   "cve": "31030",
+   "id": "dzitas",
+   "ab": null,
+   "nombre": "Dzitás",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4015
+  },
+  {
+   "cve": "31031",
+   "id": "dzoncauich",
+   "ab": null,
+   "nombre": "Dzoncauich",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2818
+  },
+  {
+   "cve": "31032",
+   "id": "espita",
+   "ab": null,
+   "nombre": "Espita",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 16779
+  },
+  {
+   "cve": "31033",
+   "id": "halacho",
+   "ab": null,
+   "nombre": "Halachó",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 21255
+  },
+  {
+   "cve": "31034",
+   "id": "hocaba",
+   "ab": null,
+   "nombre": "Hocabá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6514
+  },
+  {
+   "cve": "31035",
+   "id": "hoctun",
+   "ab": null,
+   "nombre": "Hoctún",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6384
+  },
+  {
+   "cve": "31036",
+   "id": "homun",
+   "ab": null,
+   "nombre": "Homún",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 8090
+  },
+  {
+   "cve": "31037",
+   "id": "huhi",
+   "ab": null,
+   "nombre": "Huhí",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5250
+  },
+  {
+   "cve": "31038",
+   "id": "hunucma",
+   "ab": null,
+   "nombre": "Hunucmá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 35137
+  },
+  {
+   "cve": "31039",
+   "id": "ixil",
+   "ab": null,
+   "nombre": "Ixil",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4186
+  },
+  {
+   "cve": "31040",
+   "id": "izamal",
+   "ab": null,
+   "nombre": "Izamal",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 28555
+  },
+  {
+   "cve": "31041",
+   "id": "kanasin",
+   "ab": "KAN",
+   "nombre": "Kanasín",
+   "alcalde": "Edwin José Bojórquez Ramírez",
+   "alcalde_verificado": true,
+   "poblacion_2020": 141939,
+   "alcalde_fuente": "kanasin.gob.mx (captura enviada por el usuario, 3 dic 2026)"
+  },
+  {
+   "cve": "31042",
+   "id": "kantunil",
+   "ab": null,
+   "nombre": "Kantunil",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5553
+  },
+  {
+   "cve": "31043",
+   "id": "kaua",
+   "ab": null,
+   "nombre": "Kaua",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3405
+  },
+  {
+   "cve": "31044",
+   "id": "kinchil",
+   "ab": null,
+   "nombre": "Kinchil",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7530
+  },
+  {
+   "cve": "31045",
+   "id": "kopoma",
+   "ab": null,
+   "nombre": "Kopomá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2677
+  },
+  {
+   "cve": "31046",
+   "id": "mama",
+   "ab": null,
+   "nombre": "Mama",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3296
+  },
+  {
+   "cve": "31047",
+   "id": "mani",
+   "ab": null,
+   "nombre": "Maní",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5968
+  },
+  {
+   "cve": "31048",
+   "id": "maxcanu",
+   "ab": null,
+   "nombre": "Maxcanú",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 23991
+  },
+  {
+   "cve": "31049",
+   "id": "mayapan",
+   "ab": null,
+   "nombre": "Mayapán",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3965
+  },
+  {
+   "cve": "31050",
+   "id": "merida",
+   "ab": "MID",
+   "nombre": "Mérida",
+   "alcalde": "Cecilia Patrón Laviada",
+   "alcalde_verificado": true,
+   "poblacion_2020": 995129
+  },
+  {
+   "cve": "31051",
+   "id": "mococha",
+   "ab": null,
+   "nombre": "Mocochá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3430
+  },
+  {
+   "cve": "31052",
+   "id": "motul",
+   "ab": null,
+   "nombre": "Motul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 37804
+  },
+  {
+   "cve": "31053",
+   "id": "muna",
+   "ab": null,
+   "nombre": "Muna",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 13494
+  },
+  {
+   "cve": "31054",
+   "id": "muxupip",
+   "ab": null,
+   "nombre": "Muxupip",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2990
+  },
+  {
+   "cve": "31055",
+   "id": "opichen",
+   "ab": null,
+   "nombre": "Opichén",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7080
+  },
+  {
+   "cve": "31056",
+   "id": "oxkutzcab",
+   "ab": null,
+   "nombre": "Oxkutzcab",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 33854
+  },
+  {
+   "cve": "31057",
+   "id": "panaba",
+   "ab": null,
+   "nombre": "Panabá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7766
+  },
+  {
+   "cve": "31058",
+   "id": "peto",
+   "ab": null,
+   "nombre": "Peto",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 25954
+  },
+  {
+   "cve": "31059",
+   "id": "progreso",
+   "ab": "PRG",
+   "nombre": "Progreso",
+   "alcalde": "Erik Rihani González",
+   "alcalde_verificado": true,
+   "poblacion_2020": 66008
+  },
+  {
+   "cve": "31060",
+   "id": "quintana-roo",
+   "ab": null,
+   "nombre": "Quintana Roo",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 976
+  },
+  {
+   "cve": "31061",
+   "id": "rio-lagartos",
+   "ab": null,
+   "nombre": "Río Lagartos",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3974
+  },
+  {
+   "cve": "31062",
+   "id": "sacalum",
+   "ab": null,
+   "nombre": "Sacalum",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4962
+  },
+  {
+   "cve": "31063",
+   "id": "samahil",
+   "ab": null,
+   "nombre": "Samahil",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5631
+  },
+  {
+   "cve": "31064",
+   "id": "sanahcat",
+   "ab": null,
+   "nombre": "Sanahcat",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 1701
+  },
+  {
+   "cve": "31065",
+   "id": "san-felipe",
+   "ab": null,
+   "nombre": "San Felipe",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2118
+  },
+  {
+   "cve": "31066",
+   "id": "santa-elena",
+   "ab": null,
+   "nombre": "Santa Elena",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4220
+  },
+  {
+   "cve": "31067",
+   "id": "seye",
+   "ab": null,
+   "nombre": "Seyé",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 10053
+  },
+  {
+   "cve": "31068",
+   "id": "sinanche",
+   "ab": null,
+   "nombre": "Sinanché",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3206
+  },
+  {
+   "cve": "31069",
+   "id": "sotuta",
+   "ab": null,
+   "nombre": "Sotuta",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 8967
+  },
+  {
+   "cve": "31070",
+   "id": "sucila",
+   "ab": null,
+   "nombre": "Sucilá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3971
+  },
+  {
+   "cve": "31071",
+   "id": "sudzal",
+   "ab": null,
+   "nombre": "Sudzal",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 1949
+  },
+  {
+   "cve": "31072",
+   "id": "suma",
+   "ab": null,
+   "nombre": "Suma",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 1857
+  },
+  {
+   "cve": "31073",
+   "id": "tahdziu",
+   "ab": null,
+   "nombre": "Tahdziú",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5854
+  },
+  {
+   "cve": "31074",
+   "id": "tahmek",
+   "ab": null,
+   "nombre": "Tahmek",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3774
+  },
+  {
+   "cve": "31075",
+   "id": "teabo",
+   "ab": null,
+   "nombre": "Teabo",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 6921
+  },
+  {
+   "cve": "31076",
+   "id": "tecoh",
+   "ab": null,
+   "nombre": "Tecoh",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 17939
+  },
+  {
+   "cve": "31077",
+   "id": "tekal-de-venegas",
+   "ab": null,
+   "nombre": "Tekal de Venegas",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2683
+  },
+  {
+   "cve": "31078",
+   "id": "tekanto",
+   "ab": null,
+   "nombre": "Tekantó",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3747
+  },
+  {
+   "cve": "31079",
+   "id": "tekax",
+   "ab": null,
+   "nombre": "Tekax",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 45062
+  },
+  {
+   "cve": "31080",
+   "id": "tekit",
+   "ab": null,
+   "nombre": "Tekit",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 11020
+  },
+  {
+   "cve": "31081",
+   "id": "tekom",
+   "ab": null,
+   "nombre": "Tekom",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3355
+  },
+  {
+   "cve": "31082",
+   "id": "telchac-pueblo",
+   "ab": null,
+   "nombre": "Telchac Pueblo",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3512
+  },
+  {
+   "cve": "31083",
+   "id": "telchac-puerto",
+   "ab": null,
+   "nombre": "Telchac Puerto",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 1915
+  },
+  {
+   "cve": "31084",
+   "id": "temax",
+   "ab": null,
+   "nombre": "Temax",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7037
+  },
+  {
+   "cve": "31085",
+   "id": "temozon",
+   "ab": null,
+   "nombre": "Temozón",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 16680
+  },
+  {
+   "cve": "31086",
+   "id": "tepakan",
+   "ab": null,
+   "nombre": "Tepakán",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2133
+  },
+  {
+   "cve": "31087",
+   "id": "tetiz",
+   "ab": null,
+   "nombre": "Tetiz",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5464
+  },
+  {
+   "cve": "31088",
+   "id": "teya",
+   "ab": null,
+   "nombre": "Teya",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 1917
+  },
+  {
+   "cve": "31089",
+   "id": "ticul",
+   "ab": null,
+   "nombre": "Ticul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 40495
+  },
+  {
+   "cve": "31090",
+   "id": "timucuy",
+   "ab": null,
+   "nombre": "Timucuy",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7503
+  },
+  {
+   "cve": "31091",
+   "id": "tinum",
+   "ab": null,
+   "nombre": "Tinum",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 12700
+  },
+  {
+   "cve": "31092",
+   "id": "tixcacalcupul",
+   "ab": null,
+   "nombre": "Tixcacalcupul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 7888
+  },
+  {
+   "cve": "31093",
+   "id": "tixkokob",
+   "ab": null,
+   "nombre": "Tixkokob",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 18420
+  },
+  {
+   "cve": "31094",
+   "id": "tixmehuac",
+   "ab": null,
+   "nombre": "Tixméhuac",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5444
+  },
+  {
+   "cve": "31095",
+   "id": "tixpehual",
+   "ab": null,
+   "nombre": "Tixpéhual",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 5690,
+   "nota_nombre": "Se usa «Tixpéhual» (confirmado por el usuario 3 dic); el archivo INEGI enviado dice «Tixpéual»."
+  },
+  {
+   "cve": "31096",
+   "id": "tizimin",
+   "ab": "TIZ",
+   "nombre": "Tizimín",
+   "alcalde": "Carlos Adrián Quiroz Osorio",
+   "alcalde_verificado": true,
+   "poblacion_2020": 80672
+  },
+  {
+   "cve": "31097",
+   "id": "tunkas",
+   "ab": null,
+   "nombre": "Tunkás",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3684
+  },
+  {
+   "cve": "31098",
+   "id": "tzucacab",
+   "ab": null,
+   "nombre": "Tzucacab",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 15346
+  },
+  {
+   "cve": "31099",
+   "id": "uayma",
+   "ab": null,
+   "nombre": "Uayma",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4191
+  },
+  {
+   "cve": "31100",
+   "id": "ucu",
+   "ab": null,
+   "nombre": "Ucú",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 4049
+  },
+  {
+   "cve": "31101",
+   "id": "uman",
+   "ab": null,
+   "nombre": "Umán",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 69147
+  },
+  {
+   "cve": "31102",
+   "id": "valladolid",
+   "ab": "VAL",
+   "nombre": "Valladolid",
+   "alcalde": "Homero Novelo Burgos",
+   "alcalde_verificado": true,
+   "poblacion_2020": 85460
+  },
+  {
+   "cve": "31103",
+   "id": "xocchel",
+   "ab": null,
+   "nombre": "Xocchel",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3451
+  },
+  {
+   "cve": "31104",
+   "id": "yaxcaba",
+   "ab": null,
+   "nombre": "Yaxcabá",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 16350
+  },
+  {
+   "cve": "31105",
+   "id": "yaxkukul",
+   "ab": null,
+   "nombre": "Yaxkukul",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 3293
+  },
+  {
+   "cve": "31106",
+   "id": "yobain",
+   "ab": null,
+   "nombre": "Yobaín",
+   "alcalde": null,
+   "alcalde_verificado": false,
+   "poblacion_2020": 2215
+  }
+ ]
+}
